@@ -16,7 +16,7 @@
 
 body { background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.7; }
 h1, h2 { font-weight: 800; letter-spacing: .02em; }
-h2 { font-size: 2.4rem; margin-bottom: 12px; }
+main h1, h2 { font-size: 2.4rem; margin-bottom: 12px; }
 p { color: var(--dim); max-width: 60ch; margin-bottom: 14px; }
 a { color: var(--accent); }
 
@@ -75,6 +75,6 @@ footer { padding: 28px 5vw; text-align: center; font-size: .7rem; color: var(--d
 /* 10. MOBILE: these rules only apply when the screen is 600px wide or less */
 @media (width <= 600px) {
   nav ul { gap: 14px; }
-  h2 { font-size: 2rem; }
+  main h1, h2 { font-size: 2rem; }
 }
 .sr { position: absolute; left: -9999px; } /* hidden caption, still read by screen readers */
