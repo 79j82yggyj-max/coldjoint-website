@@ -1,0 +1,80 @@
+/* ===== COLDJOINT school site: one stylesheet used by all 4 pages ===== */
+
+/* 1. FONT: one clean font that is already on every computer */
+
+/* 2. VARIABLES: colours in one place. Change one here, it changes everywhere */
+:root {
+  --bg: #0b0b0c;      /* page background */
+  --ink: #ecebe6;     /* main text */
+  --dim: #b4b0a6;     /* quieter text */
+  --accent: #6fd3ff;  /* icy blue highlight */
+  --card: #17181a;    /* box background */
+}
+
+/* 3. RESET: remove the browser's default spacing and make widths easier to calculate */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.7; }
+h1, h2 { font-weight: 800; letter-spacing: .02em; }
+h2 { font-size: 2.4rem; margin-bottom: 12px; }
+p { color: var(--dim); max-width: 60ch; margin-bottom: 14px; }
+a { color: var(--accent); }
+
+/* 4. NAVIGATION BAR: flexbox puts the links in a row */
+nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; padding: 16px 5vw; background: #000; position: sticky; top: 0; z-index: 5; }
+.brand img { display: block; width: auto; height: 68px; }  /* the logo */
+nav ul { display: flex; gap: 22px; list-style: none; }
+nav a { text-decoration: none; font-size: .75rem; letter-spacing: .12em; color: var(--ink); padding: 6px 0; }
+nav a:hover { color: var(--accent); }
+nav a.here { color: var(--accent); border-bottom: 2px solid var(--accent); } /* the page you are on */
+
+/* 5. HERO: video behind big text (only on the home page) */
+.hero { position: relative; height: 80vh; min-height: 380px; overflow: hidden; display: flex; align-items: flex-end; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero div { position: relative; padding: 5vw; background: linear-gradient(transparent, rgb(0 0 0 / 85%)); width: 100%; }
+.hero-logo { display: block; width: min(440px, 75vw); height: auto; margin-bottom: 14px; }
+
+/* 6. PAGE CONTENT */
+main { padding: 48px 5vw; }
+section { margin-bottom: 56px; }
+
+/* 7. CSS GRID: cards that wrap automatically. Works on phone (1 column) and desktop (many) */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+.card { background: var(--card); border: 1px solid #2a2c30; border-radius: 10px; padding: 20px;
+        transition: transform .2s, border-color .2s; }  /* transition = smooth hover */
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card img { width: 100%; border-radius: 6px; margin-bottom: 12px; }
+.card h3 { font-size: .95rem; margin-bottom: 6px; }
+.card p { font-size: .8rem; margin: 0; }
+
+.pedal img { max-width: 220px; display: block; margin: 0 auto 12px; height: auto; }
+
+/* 8. TABLE (pedals page) */
+table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #2a2c30; }
+th { color: var(--accent); }
+tr:nth-child(even) { background: var(--card); }  /* every second row is a bit lighter */
+.table-wrap { overflow-x: auto; }                /* lets the table scroll sideways on phones */
+
+/* 9. FORM (contact page) */
+form { display: grid; gap: 14px; max-width: 480px; }
+label { font-size: .8rem; }
+
+input, select, textarea { width: 100%; padding: 10px; background: var(--card); color: var(--ink);
+                          border: 1px solid #3a3d42; border-radius: 6px; font: inherit; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); }
+
+button { padding: 12px; background: var(--accent); color: #000; border: 0; border-radius: 6px;
+         font: inherit; cursor: pointer; }
+button:hover { background: #fff; }
+
+footer { padding: 28px 5vw; text-align: center; font-size: .7rem; color: var(--dim); border-top: 1px solid #2a2c30; }
+
+/* 10. MOBILE: these rules only apply when the screen is 600px wide or less */
+@media (width <= 600px) {
+  nav ul { gap: 14px; }
+  h2 { font-size: 2rem; }
+}
+.sr { position: absolute; left: -9999px; } /* hidden caption, still read by screen readers */
