@@ -1,5 +1,7 @@
 /* ===== COLDJOINT school site: one stylesheet used by all 4 pages ===== */
 
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
+
 /* 1. FONT: load our own font file from the fonts folder */
 @font-face {
   font-family: "Fragment Mono";
@@ -30,9 +32,12 @@ nav { display: flex; justify-content: space-between; align-items: center; flex-w
       gap: 10px; padding: 16px 5vw; background: #000; position: sticky; top: 0; z-index: 5; }
 .brand img { display: block; width: auto; height: 68px; }  /* the logo */
 nav ul { display: flex; gap: 22px; list-style: none; }
-nav a { text-decoration: none; font-size: .75rem; letter-spacing: .12em; color: var(--ink); padding: 6px 0; }
+nav a { text-decoration: none; font-size: 1.3rem; color: var(--ink); padding: 6px 0; }
 nav a:hover { color: var(--accent); }
 nav a.here { color: var(--accent); border-bottom: 2px solid var(--accent); } /* the page you are on */
+
+/* gothic font (from Google Fonts) only on headings and the menu, so body text stays readable */
+main h1, h2, nav li { font-family: UnifrakturMaguntia, serif; letter-spacing: normal; }
 
 /* 5. HERO: video behind big text (only on the home page) */
 .hero { position: relative; height: 80vh; min-height: 380px; overflow: hidden; display: flex; align-items: flex-end; }
