@@ -1,6 +1,11 @@
 /* ===== COLDJOINT school site: one stylesheet used by all 4 pages ===== */
 
-/* 1. FONT: one clean font that is already on every computer */
+/* 1. FONT: load our own font file from the fonts folder */
+@font-face {
+  font-family: "Fragment Mono";
+  src: url("../fonts/FragmentMono-Regular.ttf");
+  font-display: swap;
+}
 
 /* 2. VARIABLES: colours in one place. Change one here, it changes everywhere */
 :root {
@@ -14,8 +19,8 @@
 /* 3. RESET: remove the browser's default spacing and make widths easier to calculate */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body { background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.7; }
-h1, h2 { font-weight: 800; letter-spacing: .02em; }
+body { background: var(--bg); color: var(--ink); font-family: "Fragment Mono", monospace; line-height: 1.7; }
+h1, h2, h3, th { font-weight: 400; letter-spacing: .02em; }
 main h1, h2 { font-size: 2.4rem; margin-bottom: 12px; }
 p { color: var(--dim); max-width: 60ch; margin-bottom: 14px; }
 a { color: var(--accent); }
